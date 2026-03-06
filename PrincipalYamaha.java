@@ -3,69 +3,95 @@
 //de 45 registros y necesita saber nombre, precio y cantidad del producto que tiene el precio mas elevado, 
 //pero dado a la caida del servidor solo se conoce el nombre. cree un programa que solucione la situacion
 
-// OJO: Si tenías una línea con "package algo;", déjala aquí arriba de todo.
+
+
+import java.util.Scanner; 
+
+
 
 public class PrincipalYamaha {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+      
+        System.out.print("Ingrese la dimensión (n) para la matriz : ");
+        int n = sc.nextInt();
+        
         MetodosYamaha M = new MetodosYamaha();
         
-        System.out.println(" PUNTO 1 RECUPERACCION ARCHIVO ");
+   
         
+       
+        ProductoYamaha[][] inventario = M.ReconstruirBaseDeDatos(n, sc);
         
-        ProductoYamaha[] inventario = M.GenerarDatosPrueba();
+ 
         
-        System.out.println("\n base de datos restaurada");
-        
-     
+       
         ProductoYamaha masCostoso = M.BuscarProductoMasCostoso(inventario);
-
-    
-        System.out.println(" PRODUCTO MÁS COSTOSO");
         
+       
+        System.out.println("PRODUCTO MÁS COSTOSO");
+   
         System.out.println("Nombre   : " + masCostoso.getNombre());
         System.out.println("Precio   : $" + masCostoso.getPrecio());
         System.out.println("Cantidad : " + masCostoso.getCantidad() + " unidades");
-
+    
     }
 }
 
 
 class MetodosYamaha {
 
-    public ProductoYamaha[] GenerarDatosPrueba() {
-        ProductoYamaha[] registros = new ProductoYamaha[3];
-        System.out.println("DATOS DE PRUEBA");
-
-        ProductoYamaha p1 = new ProductoYamaha();
-        p1.setNombre("Casco");
-        p1.setPrecio(150000);
-        p1.setCantidad(10);
-        registros[0] = p1; 
-
-        ProductoYamaha p2 = new ProductoYamaha();
-        p2.setNombre("Llanta");
-        p2.setPrecio(350000); 
-        p2.setCantidad(5);
-        registros[1] = p2; 
-
-        ProductoYamaha p3 = new ProductoYamaha();
-        p3.setNombre("Espejo");
-        p3.setPrecio(45000);
-        p3.setCantidad(20);
-        registros[2] = p3; 
+   
+    public ProductoYamaha[][] ReconstruirBaseDeDatos(int n, Scanner sc) {
+  
+        ProductoYamaha[][] m = new ProductoYamaha[n][n];
         
-        return registros;
-    }
-
-    public ProductoYamaha BuscarProductoMasCostoso(ProductoYamaha[] registros) {
-        ProductoYamaha productoMasCaro = registros[0];
+        System.out.println("\n RECUPERAR");
+        System.out.println("Por favor, ingrese el nombre recuperado y complete los datos.\n");
         
-        for (int i = 1; i < registros.length; i++) {
-            if (registros[i].getPrecio() > productoMasCaro.getPrecio()) {
-                productoMasCaro = registros[i];
+        
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                
+                ProductoYamaha p = new ProductoYamaha();
+                
+                System.out.println("Registro en Fila " + i + ", Columna " + j + ":");
+                
+                System.out.print("Nombre del producto recuperado: ");
+                p.setNombre(sc.next());
+                
+                System.out.print("Reingrese el precio perdido: ");
+                p.setPrecio(sc.nextDouble());
+                
+                System.out.print("Reingrese la cantidad en stock: ");
+                p.setCantidad(sc.nextInt());
+                
+                m[i][j] = p; 
+                
             }
         }
+        
+        return m;
+    }
+
+    
+    public ProductoYamaha BuscarProductoMasCostoso(ProductoYamaha[][] m) {
+        
+        ProductoYamaha productoMasCaro = m[0][0];
+        
+      
+        for (int i = 0; i < m.length; i++) {
+            for (int j = 0; j < m[0].length; j++) {
+           
+                if (m[i][j].getPrecio() > productoMasCaro.getPrecio()) {
+                    
+                    productoMasCaro = m[i][j];
+                }
+            }
+        }
+        
         return productoMasCaro;
     }
 }
